@@ -4,6 +4,8 @@ export type Room = {
   slug: string;
   tone: PlaceholderTone;
   gallery: PlaceholderTone[];
+  image: string;
+  galleryImages: string[];
   name: string;
   roomCount: number;
   sizeSqm: number;
@@ -21,6 +23,13 @@ export const ROOMS: Room[] = [
     slug: "garden",
     tone: "sand",
     gallery: ["sand", "olive", "terracotta", "charcoal"],
+    image: "/images/garden-room.jpg",
+    galleryImages: [
+      "/images/garden-bath.jpg",
+      "/images/garden-room-2.jpg",
+      "/images/garden-dining.jpg",
+      "/images/garden-spa.jpg",
+    ],
     name: "Garden Room",
     roomCount: 30,
     sizeSqm: 45,
@@ -47,6 +56,13 @@ export const ROOMS: Room[] = [
     slug: "ocean",
     tone: "ocean",
     gallery: ["ocean", "charcoal", "sand", "gold"],
+    image: "/images/suite-living.jpg",
+    galleryImages: [
+      "/images/suite-sofa.jpg",
+      "/images/suite-bath-window.jpg",
+      "/images/suite-tub.jpg",
+      "/images/suite-balcony.jpg",
+    ],
     name: "Ocean Suite",
     roomCount: 25,
     sizeSqm: 65,
@@ -74,6 +90,13 @@ export const ROOMS: Room[] = [
     slug: "villa",
     tone: "gold",
     gallery: ["gold", "terracotta", "olive", "charcoal"],
+    image: "/images/villa-modern.jpg",
+    galleryImages: [
+      "/images/villa-pool-aerial.jpg",
+      "/images/villa-pool-dusk.jpg",
+      "/images/villa-room.jpg",
+      "/images/villa-spa.jpg",
+    ],
     name: "Private Villa",
     roomCount: 15,
     sizeSqm: 120,

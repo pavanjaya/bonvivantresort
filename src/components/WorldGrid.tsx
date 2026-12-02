@@ -1,10 +1,12 @@
-import PlaceholderImage from "./PlaceholderImage";
+import Reveal from "./Reveal";
+import CardImage from "./CardImage";
 
 const CARDS = [
   {
     tone: "charcoal" as const,
     eyebrow: "Bon Vivant Gift Card",
     title: "Thoughtful Gestures",
+    image: "/images/gift-boxes.jpg",
     description:
       "Prompting new adventures, a Bon Vivant Gift Card is the perfect token of gratitude.",
     cta: "Shop now",
@@ -14,6 +16,7 @@ const CARDS = [
     tone: "ocean" as const,
     eyebrow: "Vineyard Tours",
     title: "Walk the Estate",
+    image: "/images/wine-cellar.jpg",
     description:
       "A guided walk through our vineyards and cellar, ending with a tasting of wines made from grapes grown right here in Nashik.",
     cta: "Discover more",
@@ -23,6 +26,7 @@ const CARDS = [
     tone: "sand" as const,
     eyebrow: "Bon Vivant Boutique",
     title: "The Table Linens Edit",
+    image: "/images/table-linens.jpg",
     description:
       "Discover our new edit of hand-loomed linens and tableware, made for gathering at home.",
     cta: "Shop now",
@@ -38,11 +42,15 @@ export default function WorldGrid() {
       </h2>
 
       <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
-        {CARDS.map((card) => (
-          <article key={card.title}>
-            <PlaceholderImage
+        {CARDS.map((card, i) => (
+          <Reveal key={card.title} delay={i * 0.12}>
+          <article>
+            <CardImage
+              src={card.image}
+              alt={card.title}
               tone={card.tone}
               className="aspect-[4/5] w-full"
+              sizes="(min-width: 640px) 33vw, 100vw"
             />
             <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted">
               {card.eyebrow}
@@ -60,6 +68,7 @@ export default function WorldGrid() {
               {card.cta}
             </a>
           </article>
+          </Reveal>
         ))}
       </div>
     </section>

@@ -5,10 +5,12 @@
   --foreground: #1d1c18;
   --muted: #7a7364;
   --border: #e3ddcc;
-  --accent: #47523f;
+  --accent: #6e2b36;
   --accent-foreground: #f6f2e9;
-  --cta: #084b39;
+  --cta: #551f27;
   --cta-foreground: #f6f2e9;
+  --gold: #c69a60;
+  --footer: #551f27;
 }
 
 @theme inline {
@@ -20,6 +22,8 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-cta: var(--cta);
   --color-cta-foreground: var(--cta-foreground);
+  --color-gold: var(--gold);
+  --color-footer: var(--footer);
   --font-sans: var(--font-geist-sans);
   --font-serif: var(--font-display);
   --font-mono: var(--font-geist-mono);

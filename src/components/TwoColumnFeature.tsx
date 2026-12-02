@@ -1,3 +1,4 @@
+import Reveal from "./Reveal";
 import Image from "next/image";
 import PlaceholderImage from "./PlaceholderImage";
 
@@ -25,8 +26,9 @@ const ITEMS = [
 export default function TwoColumnFeature() {
   return (
     <section className="mx-auto grid max-w-[1600px] grid-cols-1 gap-10 px-6 py-14 sm:grid-cols-2 sm:px-10">
-      {ITEMS.map((item) => (
-        <article key={item.title} className="flex flex-col">
+      {ITEMS.map((item, i) => (
+        <Reveal key={item.title} delay={i * 0.15}>
+        <article className="flex flex-col">
           {item.image ? (
             <div className="relative aspect-[4/3] w-full overflow-hidden">
               <Image
@@ -56,6 +58,7 @@ export default function TwoColumnFeature() {
             Discover more
           </a>
         </article>
+        </Reveal>
       ))}
     </section>
   );

@@ -1,13 +1,18 @@
 import Link from "next/link";
 import { Maximize, Users } from "lucide-react";
-import PlaceholderImage from "./PlaceholderImage";
+import CardImage from "./CardImage";
 import type { Room } from "@/lib/rooms";
 
 export default function RoomCard({ room }: { room: Room }) {
   return (
     <article className="flex flex-col">
       <Link href={`/rooms/${room.slug}`} className="block">
-        <PlaceholderImage tone={room.tone} className="aspect-[4/3] w-full" />
+        <CardImage
+          src={room.image}
+          alt={room.name}
+          tone={room.tone}
+          className="aspect-[4/3] w-full"
+        />
       </Link>
 
       <div className="mt-5 flex items-start justify-between gap-4">

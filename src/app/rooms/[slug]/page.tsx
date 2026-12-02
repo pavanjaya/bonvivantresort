@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import { ArrowLeft, BedDouble, Check, Eye, Maximize, Users } from "lucide-react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import PlaceholderImage from "@/components/PlaceholderImage";
+import CardImage from "@/components/CardImage";
 import { ROOMS, getRoomBySlug } from "@/lib/rooms";
 
 export function generateStaticParams() {
@@ -49,7 +49,14 @@ export default async function RoomDetailPage({
       <main className="flex-1">
         <section className="w-full px-4 pt-4 sm:px-8 sm:pt-8">
           <div className="relative h-[50vh] min-h-[320px] w-full overflow-hidden sm:h-[60vh]">
-            <PlaceholderImage tone={room.tone} className="h-full w-full" />
+            <CardImage
+              src={room.image}
+              alt={room.name}
+              tone={room.tone}
+              className="h-full w-full"
+              sizes="100vw"
+              priority
+            />
           </div>
         </section>
 
@@ -97,11 +104,14 @@ export default async function RoomDetailPage({
 
         <section className="mx-auto max-w-[1600px] px-6 py-14 sm:px-10">
           <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {room.gallery.map((tone, i) => (
-              <PlaceholderImage
-                key={`${tone}-${i}`}
-                tone={tone}
+            {room.galleryImages.map((src, i) => (
+              <CardImage
+                key={src}
+                src={src}
+                alt={`${room.name} photo ${i + 1}`}
+                tone={room.gallery[i]}
                 className="aspect-square w-full"
+                sizes="(min-width: 640px) 25vw, 50vw"
               />
             ))}
           </div>
@@ -127,7 +137,7 @@ export default async function RoomDetailPage({
         <section className="mx-auto flex max-w-[1600px] justify-center px-6 pb-16 sm:px-10">
           <a
             href={`/rooms?type=${room.slug}#booking`}
-            className="bg-cta px-10 py-4 text-xs uppercase tracking-[0.15em] text-cta-foreground transition-colors hover:bg-accent"
+            className="rounded-full bg-cta px-10 py-4 text-xs uppercase tracking-[0.15em] text-cta-foreground transition-colors hover:bg-accent"
           >
             Reserve This Room
           </a>

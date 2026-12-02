@@ -1,10 +1,12 @@
-import PlaceholderImage from "./PlaceholderImage";
+import Reveal from "./Reveal";
+import CardImage from "./CardImage";
 
 const EXPERIENCES = [
   {
     tone: "olive" as const,
     eyebrow: "Nashik Wine Country",
     title: "A Harvest Table",
+    image: "/images/harvest-table.jpg",
     description:
       "Join our estate's winemakers for a seasonal supper among the vines, paired with our own label from the vineyards of Nashik.",
     href: "#harvest",
@@ -13,6 +15,7 @@ const EXPERIENCES = [
     tone: "charcoal" as const,
     eyebrow: "Wellness Retreats",
     title: "The Sommelier's Wellness Programme",
+    image: "/images/wellness-spa.jpg",
     description:
       "A three-day retreat pairing restorative spa rituals with mindful tasting, led by our resident sommelier and wellness advisor.",
     href: "#wellness-programme",
@@ -21,6 +24,7 @@ const EXPERIENCES = [
     tone: "gold" as const,
     eyebrow: "Bon Vivant Villas",
     title: "Private Villas",
+    image: "/images/villa-pool-dusk.jpg",
     description:
       "Three- to six-bedroom villas with private pools and dedicated villa hosts, set apart from the main resort for complete privacy.",
     href: "#villas",
@@ -44,11 +48,15 @@ export default function SeasonalExperiences() {
       </div>
 
       <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-3">
-        {EXPERIENCES.map((item) => (
-          <article key={item.title}>
-            <PlaceholderImage
+        {EXPERIENCES.map((item, i) => (
+          <Reveal key={item.title} delay={i * 0.12}>
+          <article>
+            <CardImage
+              src={item.image}
+              alt={item.title}
               tone={item.tone}
               className="aspect-[3/4] w-full"
+              sizes="(min-width: 640px) 33vw, 100vw"
             />
             <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted">
               {item.eyebrow}
@@ -66,6 +74,7 @@ export default function SeasonalExperiences() {
               Discover more
             </a>
           </article>
+          </Reveal>
         ))}
       </div>
     </section>
