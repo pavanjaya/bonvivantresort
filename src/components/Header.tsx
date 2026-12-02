@@ -2,7 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
-import { Menu, Search, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import Emblem from "./Emblem";
 import Logo from "./Logo";
 
 const NAV_LINKS = [
@@ -82,12 +83,6 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
           </a>
 
           <div className="flex items-center gap-5">
-            <button
-              aria-label="Search"
-              className="hidden opacity-80 transition-opacity hover:opacity-100 sm:block"
-            >
-              <Search size={16} />
-            </button>
             <a
               href="/rooms#booking"
               onClick={closeMenu}
@@ -113,8 +108,17 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
           >
-            <nav aria-label="Main">
-              <ul className="space-y-1 sm:space-y-2">
+            <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_50%,rgba(125,48,62,0.55),transparent_62%)]" />
+            <motion.div
+              className="pointer-events-none absolute -right-[40vh] top-1/2 h-[100vh] -translate-y-1/2 text-gold sm:-right-[26vh] sm:h-[112vh]"
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 0.13, scale: 1 }}
+              transition={{ duration: 1.8, ease: EASE }}
+            >
+              <Emblem className="h-full w-auto" />
+            </motion.div>
+            <nav aria-label="Main" className="relative">
+              <ul className="space-y-1">
                 {NAV_LINKS.map((link, i) => (
                   <motion.li
                     key={link.href}
@@ -129,7 +133,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block font-serif text-4xl leading-tight transition-colors hover:text-gold sm:text-6xl lg:text-7xl"
+                      className="block font-serif text-[clamp(2rem,8vh,4.5rem)] leading-[1.15] transition-colors hover:text-gold"
                     >
                       {link.label}
                     </a>
@@ -139,7 +143,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             </nav>
 
             <motion.div
-              className="mt-12 flex flex-col gap-2 text-sm text-cta-foreground/70 sm:flex-row sm:gap-10"
+              className="relative mt-12 flex flex-col gap-2 text-sm text-cta-foreground/70 sm:flex-row sm:gap-10"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.7 }}

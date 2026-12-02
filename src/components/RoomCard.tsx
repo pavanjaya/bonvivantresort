@@ -51,16 +51,16 @@ export default function RoomCard({ room }: { room: Room }) {
         {room.description}
       </p>
 
-      <div className="mt-4 flex items-center gap-6">
+      <div className="mt-4 flex flex-wrap items-center gap-3">
         <Link
           href={`/rooms/${room.slug}`}
-          className="inline-block w-fit border-b border-foreground/40 pb-0.5 text-xs uppercase tracking-[0.15em] text-foreground hover:border-foreground"
+          className="inline-block w-fit rounded-full border border-foreground/40 px-8 py-3 text-xs uppercase tracking-[0.15em] text-foreground transition-colors hover:bg-foreground hover:text-background"
         >
           View Details
         </Link>
         <a
           href={`/rooms?type=${room.slug}#booking`}
-          className="inline-block w-fit border-b border-foreground/40 pb-0.5 text-xs uppercase tracking-[0.15em] text-foreground hover:border-foreground"
+          className="inline-block w-fit rounded-full border border-foreground/40 px-8 py-3 text-xs uppercase tracking-[0.15em] text-foreground transition-colors hover:bg-foreground hover:text-background"
         >
           Reserve This Room
         </a>
