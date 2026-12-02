@@ -86,7 +86,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             <a
               href="/rooms#booking"
               onClick={closeMenu}
-              className={`rounded-full border px-6 py-2.5 text-xs uppercase tracking-[0.15em] transition-colors ${
+              className={`rounded-full border px-4 py-2.5 text-xs uppercase tracking-[0.15em] transition-colors sm:px-6 ${
                 open
                   ? "border-cta-foreground bg-cta-foreground text-footer hover:border-gold hover:bg-gold hover:text-cta-foreground"
                   : "border-cta bg-cta text-cta-foreground hover:border-accent hover:bg-accent"
@@ -102,22 +102,25 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
         {open ? (
           <motion.div
             key="menu"
-            className="fixed inset-0 z-40 flex flex-col justify-between overflow-y-auto bg-footer px-6 pb-10 pt-32 text-cta-foreground sm:px-10"
+            className="fixed inset-0 z-40 overflow-hidden bg-footer text-cta-foreground"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
           >
             <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_78%_50%,rgba(125,48,62,0.55),transparent_62%)]" />
+            <div className="pointer-events-none absolute inset-0 overflow-hidden">
             <motion.div
-              className="pointer-events-none absolute -right-[40vh] top-1/2 h-[100vh] -translate-y-1/2 text-gold sm:-right-[26vh] sm:h-[112vh]"
+              className="absolute -right-[40vh] top-1/2 h-[100vh] -translate-y-1/2 text-gold sm:-right-[26vh] sm:h-[112vh]"
               initial={{ opacity: 0, scale: 0.92 }}
               animate={{ opacity: 0.13, scale: 1 }}
               transition={{ duration: 1.8, ease: EASE }}
             >
               <Emblem className="h-full w-auto" />
             </motion.div>
-            <nav aria-label="Main" className="relative">
+            </div>
+            <div className="relative flex h-full flex-col justify-between overflow-y-auto overflow-x-hidden overscroll-contain px-6 pb-10 pt-32 sm:px-10">
+            <nav aria-label="Main">
               <ul className="space-y-1">
                 {NAV_LINKS.map((link, i) => (
                   <motion.li
@@ -133,7 +136,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block font-serif text-[clamp(2rem,8vh,4.5rem)] leading-[1.15] transition-colors hover:text-gold"
+                      className="block font-serif text-[clamp(1.75rem,min(8vh,10.5vw),4.5rem)] leading-[1.15] transition-colors hover:text-gold"
                     >
                       {link.label}
                     </a>
@@ -143,7 +146,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             </nav>
 
             <motion.div
-              className="relative mt-12 flex flex-col gap-2 text-sm text-cta-foreground/70 sm:flex-row sm:gap-10"
+              className="mt-12 flex flex-col gap-2 text-sm text-cta-foreground/70 sm:flex-row sm:gap-10"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.7 }}
@@ -159,6 +162,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                 +91 253 000 0000
               </a>
             </motion.div>
+            </div>
           </motion.div>
         ) : null}
       </AnimatePresence>
