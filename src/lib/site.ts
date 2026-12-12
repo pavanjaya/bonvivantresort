@@ -4,4 +4,4 @@ export const SITE_URL = process.env.VERCEL_PROJECT_PRODUCTION_URL
   ? `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL}`
   : "https://bonvivantresort.vercel.app";
 
-export const SITE_NAME = "Bon Vivant Resort & Spa";
+export const SITE_NAME = "Bon Vivant Lifestyle Resort & Spa";

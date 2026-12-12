@@ -44,6 +44,6 @@ export const GOOD_TO_KNOW = [
 
 // Add the reservations phone number here; it stays hidden while null.
 export const RESERVATIONS: { phone: string | null; email: string } = {
-  phone: null,
+  phone: "+91 99700 77799",
   email: "reservations@bonvivantresort.com",
 };

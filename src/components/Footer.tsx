@@ -13,6 +13,7 @@ const EXPLORE = [
   { label: "Experiences", href: "/experiences" },
   { label: "Weddings & Meetings", href: "/weddings" },
   { label: "Explore Nashik", href: "/explore" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -65,8 +66,8 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
           <div className="lg:col-span-4">
             <Logo height={52} />
             <p className="mt-6 max-w-[18rem] leading-relaxed text-cta-foreground/65">
-              A resort among the vineyards of Nashik, dedicated to the art of
-              living well.
+              Bon Vivant Lifestyle Resort &amp; Spa, among the vineyards of Nashik,
+              dedicated to the art of living well.
             </p>
           </div>
 
@@ -138,7 +139,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
           </div>
         </div>
 
-        <div className="flex flex-col gap-4 border-t border-cta-foreground/10 py-8 text-xs text-cta-foreground/50 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-4 border-t border-cta-foreground/10 pb-24 pt-8 text-xs text-cta-foreground/50 md:flex-row md:items-center md:justify-between">
           <span>© 2026 Bon Vivant Hospitality Pvt. Ltd.</span>
           <span>
             Website by{" "}

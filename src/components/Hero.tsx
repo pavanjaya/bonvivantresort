@@ -121,7 +121,7 @@ export default function Hero() {
       </motion.div>
 
       <motion.div
-        className="absolute bottom-12 right-6 flex items-center gap-5 text-white sm:bottom-16 sm:right-10"
+        className="absolute bottom-24 right-6 flex items-center gap-5 text-white sm:bottom-16 sm:right-28"
         initial={reduce ? false : { opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ duration: 1, delay: 1.5 }}

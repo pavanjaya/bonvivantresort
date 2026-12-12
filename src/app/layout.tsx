@@ -3,6 +3,8 @@ import { Noto_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
 import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
+import { RESERVATIONS } from "@/lib/stay";
+import WhatsAppButton from "@/components/WhatsAppButton";
 
 const bodyFont = Noto_Sans({
   variable: "--font-body",
@@ -21,7 +23,7 @@ const DESCRIPTION =
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Bon Vivant Resort & Spa, Nashik",
+    default: "Bon Vivant Lifestyle Resort & Spa, Nashik",
     template: "%s | Bon Vivant",
   },
   description: DESCRIPTION,
@@ -29,8 +31,8 @@ export const metadata: Metadata = {
   twitter: { card: "summary_large_image" },
 };
 
-// Hotel details for search engines. Add telephone, street address and price
-// range once the resort confirms them.
+// Hotel details for search engines. Add the street address and price range once
+// the resort confirms them.
 const HOTEL = {
   "@context": "https://schema.org",
   "@type": "Hotel",
@@ -39,6 +41,7 @@ const HOTEL = {
   description: DESCRIPTION,
   image: `${SITE_URL}/hero-poster.jpg`,
   numberOfRooms: 70,
+  telephone: RESERVATIONS.phone,
   address: {
     "@type": "PostalAddress",
     addressLocality: "Nashik",
@@ -59,6 +62,7 @@ export default function RootLayout({
     >
       <body className="min-h-full flex flex-col">
         {children}
+        <WhatsAppButton />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

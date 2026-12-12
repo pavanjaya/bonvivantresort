@@ -10,7 +10,7 @@ import { RESERVATIONS } from "@/lib/stay";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Bon Vivant Resort & Spa in Nashik for stays, weddings, dining and spa bookings.",
+    "Contact Bon Vivant Lifestyle Resort & Spa in Nashik for stays, weddings, dining and spa bookings.",
 };
 
 const LINK =

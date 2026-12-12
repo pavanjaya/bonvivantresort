@@ -14,6 +14,7 @@ const NAV_LINKS = [
   { label: "Wellness", href: "/wellness" },
   { label: "Experiences", href: "/experiences" },
   { label: "Explore Nashik", href: "/explore" },
+  { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
 
@@ -153,7 +154,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.7 }}
             >
-              <span>Bon Vivant Resort &amp; Spa, Nashik, Maharashtra</span>
+              <span>Bon Vivant Lifestyle Resort &amp; Spa, Nashik, Maharashtra</span>
               <a
                 href="mailto:reservations@bonvivantresort.com"
                 className="hover:text-cta-foreground"

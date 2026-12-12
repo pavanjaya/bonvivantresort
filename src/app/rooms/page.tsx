@@ -10,7 +10,7 @@ import { mailto } from "@/lib/contact";
 export const metadata: Metadata = {
   title: "Rooms & Suites",
   description:
-    "Standard rooms and suites at Bon Vivant Resort & Spa, Nashik.",
+    "Standard rooms and suites at Bon Vivant Lifestyle Resort & Spa, Nashik.",
 };
 
 export default async function RoomsPage({
