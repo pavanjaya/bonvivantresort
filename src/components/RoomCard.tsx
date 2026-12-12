@@ -18,7 +18,7 @@ export default function RoomCard({ room }: { room: Room }) {
       <div className="mt-5 flex items-start justify-between gap-4">
         <div>
           <h3 className="mt-2 font-medium tracking-tight text-base sm:text-lg text-foreground">
-            <Link href={`/rooms/${room.slug}`} className="hover:opacity-80">
+            <Link href={`/rooms/${room.slug}`} className="py-1.5 hover:opacity-80">
               {room.name}
             </Link>
           </h3>

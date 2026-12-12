@@ -126,7 +126,7 @@ export default function ExperiencesPage() {
             <p className="mt-12 text-center">
               <a
                 href="/explore"
-                className="text-sm text-foreground underline decoration-gold underline-offset-4 hover:text-cta"
+                className="py-2 text-sm text-foreground underline decoration-gold underline-offset-4 hover:text-cta"
               >
                 More places to see around Nashik
               </a>

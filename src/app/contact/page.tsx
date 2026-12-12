@@ -45,14 +45,14 @@ export default function ContactPage() {
             <dl className="mt-10 grid gap-8 border-y border-border py-8 text-sm sm:grid-cols-[auto_1fr] sm:gap-x-12">
               <div>
                 <dt className="text-label uppercase text-muted">Reservations</dt>
-                <dd className="mt-3 space-y-2 text-foreground">
-                  <a href={mailto("Enquiry")} className={`block break-words ${LINK}`}>
+                <dd className="mt-1.5 text-foreground">
+                  <a href={mailto("Enquiry")} className={`block break-words py-1.5 ${LINK}`}>
                     {RESERVATIONS.email}
                   </a>
                   {RESERVATIONS.phone ? (
                     <a
                       href={`tel:${RESERVATIONS.phone.replace(/\s/g, "")}`}
-                      className={`block ${LINK}`}
+                      className={`block py-1.5 ${LINK}`}
                     >
                       {RESERVATIONS.phone}
                     </a>
@@ -71,7 +71,7 @@ export default function ContactPage() {
                     href={MAP_LINK}
                     target="_blank"
                     rel="noreferrer"
-                    className={`mt-2 inline-block ${LINK}`}
+                    className={`mt-1 inline-block py-1.5 ${LINK}`}
                   >
                     Open in Google Maps
                   </a>

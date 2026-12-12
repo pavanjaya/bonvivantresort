@@ -87,7 +87,7 @@ export default async function RoomDetailPage({
         <Reveal className="mx-auto max-w-2xl px-6 py-20 text-center lg:py-28">
           <a
             href="/rooms"
-            className="text-label uppercase text-muted underline decoration-gold underline-offset-4 hover:text-foreground"
+            className="py-2 text-label uppercase text-muted underline decoration-gold underline-offset-4 hover:text-foreground"
           >
             All rooms and suites
           </a>
@@ -156,7 +156,7 @@ export default async function RoomDetailPage({
               Looking for something else?{" "}
               <a
                 href={`/rooms/${other.slug}`}
-                className="text-foreground underline decoration-gold underline-offset-4 hover:text-cta"
+                className="py-2 text-foreground underline decoration-gold underline-offset-4 hover:text-cta"
               >
                 See the {other.name}
               </a>
