@@ -1,148 +1,165 @@
-import Logo from "./Logo";
+import Emblem from "./Emblem";
 import FooterNewsletter from "./FooterNewsletter";
+import Logo from "./Logo";
+import StarBorder from "./StarBorder";
+import { ADDRESS } from "@/lib/contact";
+import { RESERVATIONS } from "@/lib/stay";
 import SocialIcon, { SocialPlatform } from "./SocialIcon";
 
 const EXPLORE = [
   { label: "Rooms & Suites", href: "/rooms" },
+  { label: "Dining", href: "/dining" },
+  { label: "Wellness", href: "/wellness" },
+  { label: "Experiences", href: "/experiences" },
   { label: "Weddings & Meetings", href: "/weddings" },
   { label: "Explore Nashik", href: "/explore" },
-  { label: "Wine & Vineyards", href: "/explore#wine" },
-  { label: "Temples & Heritage", href: "/explore#spiritual" },
-  { label: "When to Visit", href: "/explore#when" },
-  { label: "Getting Here", href: "/explore#getting-here" },
+  { label: "Contact", href: "/contact" },
 ];
 
-const ADDRESS = [
-  "Bon Vivant Resort & Spa",
-  "Gangapur–Savargaon Road",
-  "Nashik, Maharashtra 422222",
-  "India",
+// Add each profile address to show its icon.
+const SOCIALS: { platform: SocialPlatform; href: string | null }[] = [
+  { platform: "instagram", href: null },
+  { platform: "facebook", href: null },
+  { platform: "youtube", href: null },
+  { platform: "pinterest", href: null },
 ];
 
-const SOCIALS: SocialPlatform[] = [
-  "instagram",
-  "facebook",
-  "youtube",
-  "pinterest",
-];
-
+// Privacy and Terms go back in once the resort supplies the text.
 const POLICY_LINKS = [
-  "Booking Conditions",
-  "Privacy & Cookie Policy",
-  "Terms of Use",
-  "Frequent Questions",
-  "Careers",
-  "Contact Us",
+  { label: "Booking Conditions", href: "/rooms#good-to-know" },
+  { label: "Questions", href: "/contact" },
 ];
 
-const HEADING = "text-xs uppercase tracking-normal text-gold";
-const LINK = "hover:text-cta-foreground";
+const HEADING = "text-label uppercase text-gold";
+const LINK = "inline-block py-1.5 transition-colors hover:text-cta-foreground";
 
-export default function Footer() {
+// showCta: pages that already end with their own booking prompt turn it off.
+export default function Footer({ showCta = true }: { showCta?: boolean }) {
   return (
-    <footer className="mt-auto bg-footer text-cta-foreground">
-      <div className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-6 py-14 sm:flex-row sm:items-center sm:px-10">
-        <div>
-          <h2 className="font-serif text-3xl font-light sm:text-4xl">
-            Plan your stay
-          </h2>
-          <p className="mt-2 max-w-md text-sm text-cta-foreground/70">
-            Choose your room, or speak to our team about weddings, events and
-            tailor-made stays in Nashik.
-          </p>
-        </div>
-        <a
-          href="/rooms#booking"
-          className="shrink-0 rounded-full bg-cta-foreground px-10 py-4 text-xs uppercase tracking-normal text-footer transition-colors hover:bg-gold hover:text-cta-foreground"
+    <footer className="mt-auto bg-footer pt-3 text-cta-foreground">
+      <StarBorder className="text-gold/60" />
+      <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
+        {showCta ? (
+          <div className="flex flex-col items-center pb-20 pt-24 text-center">
+            <Emblem className="h-8 w-auto text-gold" />
+            <h2 className="mt-6 font-serif text-[1.75rem] font-light sm:text-[2rem]">
+              Plan your stay
+            </h2>
+            <p className="mt-3 max-w-md text-sm leading-relaxed text-cta-foreground/65">
+              Choose your room, or talk to our team about weddings and
+              celebrations.
+            </p>
+            <a
+              href="/rooms#booking"
+              className="mt-8 rounded-full border border-cta-foreground/40 px-10 py-3.5 text-button uppercase transition-colors hover:bg-cta-foreground hover:text-footer"
+            >
+              Reserve a room
+            </a>
+          </div>
+        ) : null}
+
+        <div
+          id="visit"
+          className={`grid scroll-mt-24 grid-cols-1 gap-12 py-16 text-sm sm:grid-cols-2 lg:grid-cols-12 lg:gap-8 ${showCta ? "border-t border-cta-foreground/10" : ""}`}
         >
-          Reserve a Room
-        </a>
-      </div>
+          <div className="lg:col-span-4">
+            <Logo height={52} />
+            <p className="mt-6 max-w-[18rem] leading-relaxed text-cta-foreground/65">
+              A resort among the vineyards of Nashik, dedicated to the art of
+              living well.
+            </p>
+          </div>
 
-      <div className="mx-auto max-w-[1600px] px-6 py-10 sm:px-10">
-        <p className={HEADING}>Sign up for news &amp; updates</p>
-        <div className="mt-4">
-          <FooterNewsletter />
-        </div>
-      </div>
-
-      <div
-        id="visit"
-        className="mx-auto grid max-w-[1600px] scroll-mt-24 grid-cols-1 gap-10 px-6 py-14 text-sm sm:grid-cols-2 sm:px-10 lg:grid-cols-4"
-      >
-        <div>
-          <Logo height={44} />
-          <p className="mt-5 max-w-[16rem] text-cta-foreground/70">
-            A resort among the vineyards of Nashik, dedicated to the
-            art of living well.
-          </p>
-        </div>
-
-        <div>
-          <p className={HEADING}>Explore</p>
-          <ul className="mt-4 space-y-2 text-cta-foreground/70">
-            {EXPLORE.map((item) => (
-              <li key={item.label}>
-                <a href={item.href} className={LINK}>
-                  {item.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <p className={HEADING}>Contact</p>
-          <ul className="mt-4 space-y-2 text-cta-foreground/70">
-            <li>
-              <a href="tel:+912530000000" className={LINK}>
-                +91 253 000 0000
-              </a>
-            </li>
-            <li>
-              <a href="mailto:reservations@bonvivantresort.com" className={LINK}>
-                reservations@bonvivantresort.com
-              </a>
-            </li>
-            <li className="pt-2">
-              {ADDRESS.map((line) => (
-                <span key={line} className="block">
-                  {line}
-                </span>
+          <div className="lg:col-span-2">
+            <p className={HEADING}>Explore</p>
+            <ul className="mt-4 space-y-0.5 text-cta-foreground/70">
+              {EXPLORE.map((item) => (
+                <li key={item.label}>
+                  <a href={item.href} className={LINK}>
+                    {item.label}
+                  </a>
+                </li>
               ))}
-            </li>
-          </ul>
-        </div>
+            </ul>
+          </div>
 
-        <div>
-          <p className={HEADING}>Connect</p>
-          <div className="mt-4 flex items-center gap-5 text-cta-foreground/70">
-            {SOCIALS.map((platform) => (
-              <a
-                key={platform}
-                href="#"
-                aria-label={platform}
-                className="hover:text-gold"
-              >
-                <SocialIcon platform={platform} size={28} />
-              </a>
-            ))}
+          <div className="lg:col-span-3">
+            <p className={HEADING}>Visit</p>
+            <address className="mt-5 space-y-3 not-italic text-cta-foreground/70">
+              <p>
+                {ADDRESS.map((line) => (
+                  <span key={line} className="block">
+                    {line}
+                  </span>
+                ))}
+              </p>
+              {RESERVATIONS.phone ? (
+                <p>
+                  <a
+                    href={`tel:${RESERVATIONS.phone.replace(/\s/g, "")}`}
+                    className={LINK}
+                  >
+                    {RESERVATIONS.phone}
+                  </a>
+                </p>
+              ) : null}
+              <p>
+                <a
+                  href="mailto:reservations@bonvivantresort.com"
+                  className={`break-all ${LINK}`}
+                >
+                  reservations@bonvivantresort.com
+                </a>
+              </p>
+            </address>
+          </div>
+
+          <div className="lg:col-span-3">
+            <p className={HEADING}>News from the estate</p>
+            <div className="mt-5">
+              <FooterNewsletter />
+            </div>
+            <div className="mt-8 flex items-center gap-6 text-cta-foreground/70">
+              {SOCIALS.map(({ platform, href }) =>
+                href ? (
+                  <a
+                    key={platform}
+                    href={href}
+                    aria-label={platform}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="transition-colors hover:text-gold"
+                  >
+                    <SocialIcon platform={platform} size={22} />
+                  </a>
+                ) : null,
+              )}
+            </div>
           </div>
         </div>
-      </div>
 
-      <div>
-        <div className="mx-auto flex max-w-[1600px] flex-col gap-4 px-6 py-8 text-xs text-cta-foreground/60 sm:px-10">
-          <ul className="flex flex-wrap gap-x-6 gap-y-2">
-            {POLICY_LINKS.map((label) => (
+        <div className="flex flex-col gap-4 border-t border-cta-foreground/10 py-8 text-xs text-cta-foreground/50 md:flex-row md:items-center md:justify-between">
+          <span>© 2026 Bon Vivant Hospitality Pvt. Ltd.</span>
+          <span>
+            Website by{" "}
+            <a
+              href="https://www.gubilabs.com"
+              target="_blank"
+              rel="noopener"
+              className={`text-gold ${LINK}`}
+            >
+              Gubilab
+            </a>
+          </span>
+          <ul className="flex flex-wrap gap-x-8 gap-y-2">
+            {POLICY_LINKS.map(({ label, href }) => (
               <li key={label}>
-                <a href="#" className={LINK}>
+                <a href={href} className={LINK}>
                   {label}
                 </a>
               </li>
             ))}
           </ul>
-          <span>© 2026 Bon Vivant Hospitality Pvt. Ltd. All rights reserved.</span>
         </div>
       </div>
     </footer>

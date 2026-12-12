@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import {
+  Cheers,
+  FlowerLotus,
+  Handshake,
+} from "@phosphor-icons/react/dist/ssr";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import CardImage from "@/components/CardImage";
 import Reveal from "@/components/Reveal";
+import ClosingBanner from "@/components/page/ClosingBanner";
+import PageHero from "@/components/page/PageHero";
+import SplitFeature from "@/components/page/SplitFeature";
+import Statement from "@/components/page/Statement";
+import RingsIcon from "@/components/RingsIcon";
 
 export const metadata: Metadata = {
-  title: "Weddings & Meetings | Bon Vivant Resort & Spa",
+  title: "Weddings & Meetings",
   description:
     "Destination weddings, celebrations and meetings at Bon Vivant, a resort among the vineyards of Nashik.",
 };
@@ -20,19 +28,23 @@ const ENQUIRY_LINK = `mailto:reservations@bonvivantresort.com?subject=${encodeUR
 // Placeholder copy: confirm which events and spaces the resort offers.
 const OCCASIONS = [
   {
+    icon: RingsIcon,
     title: "Weddings",
     description:
       "Ceremonies on the lawns with a vineyard backdrop and dedicated event planning.",
   },
   {
+    icon: FlowerLotus,
     title: "Pre-wedding Functions",
     description: "Haldi, mehendi and sangeet, each with its own setting.",
   },
   {
+    icon: Cheers,
     title: "Celebrations",
     description: "Receptions, anniversaries and family gatherings.",
   },
   {
+    icon: Handshake,
     title: "Meetings & Offsites",
     description: "Time away for teams, with rooms, dining and space to meet.",
   },
@@ -42,65 +54,74 @@ const SPACES = [
   {
     title: "Lawns",
     description: "Open-air settings for ceremonies and evening receptions.",
-    image: "/wedding.png",
+    image: "/images/wedding-lawn.jpg",
   },
   {
     title: "Banquet Space",
     description: "Indoor space for functions, dinners and meetings.",
-    image: "/images/table-linens.jpg",
+    image: "/images/resort/banquet.jpg",
+  },
+  {
+    title: "Foyer",
+    description: "A bright, arched foyer to welcome guests before a function.",
+    image: "/images/resort/foyer.jpg",
   },
   {
     title: "Stay Together",
-    description: "Rooms, suites and villas so your guests can stay on site.",
-    image: "/031.png",
+    description: "Standard rooms and suites so your guests can stay on site.",
+    image: "/images/resort/standard-bed.jpg",
   },
 ];
-
-const BUTTON =
-  "inline-block rounded-full bg-cta px-10 py-4 text-xs uppercase tracking-normal text-cta-foreground transition-colors hover:bg-accent";
 
 export default function WeddingsPage() {
   return (
     <>
       <Header overlay />
       <main className="flex-1">
-        <section className="relative h-[75svh] min-h-[480px] w-full overflow-hidden">
-          <Image
-            src="/wedding.png"
-            alt="A wedding on the lawns at Bon Vivant"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
+        <PageHero
+          image="/images/resort/wedding-lawn.jpg"
+          alt="A wedding ceremony on the lawns at Bon Vivant"
+          title="Weddings & Meetings"
+          line="Celebrate among the vineyards of Nashik."
+        />
+
+        <Statement title="One setting for every occasion">
+          Terraced lawns, a vineyard backdrop and time for every ritual, with
+          your guests staying just a few steps away.
+        </Statement>
+
+        {SPACES.map((space, i) => (
+          <SplitFeature
+            key={space.title}
+            reverse={i % 2 === 1}
+            image={space.image}
+            alt={space.title}
+            eyebrow="The spaces"
+            title={space.title}
+            text={space.description}
+            link={
+              space.title === "Stay Together"
+                ? { label: "See rooms", href: "/rooms" }
+                : { label: "Enquire", href: ENQUIRY_LINK }
+            }
           />
-          <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-black/40" />
-          <div className="absolute inset-x-0 bottom-0 px-6 pb-12 text-white sm:px-10 sm:pb-16">
-            <h1 className="font-serif text-5xl font-light leading-[1.05] sm:text-6xl lg:text-7xl">
-              Weddings <span className="italic">&amp; Meetings</span>
-            </h1>
-            <p className="mt-4 max-w-md text-base text-white/85 sm:text-lg">
-              Celebrate among the vineyards of Nashik.
-            </p>
-          </div>
-        </section>
+        ))}
 
-        <Reveal className="mx-auto max-w-2xl px-6 py-20 text-center">
-          <h2 className="font-serif text-3xl font-light text-foreground sm:text-4xl">
-            One setting for every <span className="italic">occasion</span>
-          </h2>
-          <p className="mt-4 text-sm leading-relaxed text-foreground/70">
-            Terraced lawns, a private vineyard backdrop and dedicated event
-            planning, with your guests staying just a few steps away.
-          </p>
-          <a href={ENQUIRY_LINK} className={`mt-8 ${BUTTON}`}>
-            Enquire by email
-          </a>
-        </Reveal>
-
-        <section className="bg-[#ece5d3]">
-          <div className="mx-auto grid max-w-[1280px] grid-cols-2 gap-x-6 gap-y-12 px-6 py-20 text-center sm:px-10 lg:grid-cols-4">
+        <section className="mx-auto max-w-[1280px] px-6 py-24 text-center sm:px-10">
+          <Reveal>
+            <h2 className="font-serif text-[1.75rem] font-light text-foreground sm:text-[2rem]">
+              Occasions we host
+            </h2>
+          </Reveal>
+          <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4">
             {OCCASIONS.map((item, i) => (
               <Reveal key={item.title} delay={i * 0.1}>
+                <item.icon
+                  size={52}
+                  weight="thin"
+                  aria-hidden
+                  className="mx-auto mb-5 text-gold"
+                />
                 <h3 className="text-base font-medium tracking-tight text-foreground sm:text-lg">
                   {item.title}
                 </h3>
@@ -112,43 +133,16 @@ export default function WeddingsPage() {
           </div>
         </section>
 
-        <section className="mx-auto max-w-[1600px] px-6 py-20 sm:px-10">
-          <h2 className="font-serif text-3xl font-light text-foreground sm:text-4xl">
-            The Spaces
-          </h2>
-          <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-3">
-            {SPACES.map((space, i) => (
-              <Reveal key={space.title} delay={i * 0.1}>
-                <CardImage
-                  src={space.image}
-                  alt={space.title}
-                  className="aspect-[4/3] w-full"
-                />
-                <h3 className="mt-4 text-lg font-medium tracking-tight text-foreground">
-                  {space.title}
-                </h3>
-                <p className="mt-1 text-sm leading-relaxed text-foreground/70">
-                  {space.description}
-                </p>
-              </Reveal>
-            ))}
-          </div>
-        </section>
-
-        <Reveal className="px-6 pb-20 text-center">
-          <h2 className="font-serif text-3xl font-light text-foreground sm:text-4xl">
-            Tell us about your day
-          </h2>
-          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-foreground/70">
-            Share your dates and guest numbers and our team will get back to
-            you.
-          </p>
-          <a href={ENQUIRY_LINK} className={`mt-8 ${BUTTON}`}>
-            Enquire by email
-          </a>
-        </Reveal>
+        <ClosingBanner
+          image="/images/resort/prefunction.jpg"
+          alt="A long gallery outside the banquet hall"
+          title="Tell us about your day"
+          text="Share your dates and guest numbers and our team will get back to you."
+          primary={{ label: "Enquire by email", href: ENQUIRY_LINK }}
+          secondary={{ label: "Contact us", href: "/contact" }}
+        />
       </main>
-      <Footer />
+      <Footer showCta={false} />
     </>
   );
 }

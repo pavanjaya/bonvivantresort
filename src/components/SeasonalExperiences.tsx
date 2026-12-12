@@ -10,48 +10,48 @@ const EXPERIENCES = [
     eyebrow: "Nashik Wine Country",
     title: "A Harvest Table",
     description:
-      "Join our estate's winemakers for a seasonal supper among the vines, paired with our own label from the vineyards of Nashik.",
-    image: "/images/harvest-table.jpg",
-    href: "#harvest",
+      "A seasonal supper outdoors, paired with wines from Nashik.",
+    image: "/images/exp-harvest.jpg",
+    href: "/dining#vineyard-dinners",
   },
   {
     eyebrow: "Wellness Retreats",
-    title: "The Sommelier's Wellness Programme",
+    title: "Spa Days Among the Vines",
     description:
-      "A three-day retreat pairing restorative spa rituals with mindful tasting, led by our resident sommelier and wellness advisor.",
-    image: "/images/wellness-spa.jpg",
-    href: "#wellness-programme",
+      "Restorative treatments, morning yoga and quiet hours by the pool.",
+    image: "/images/exp-spa.jpg",
+    href: "/wellness",
   },
   {
-    eyebrow: "Bon Vivant Villas",
-    title: "Private Villas",
+    eyebrow: "Bon Vivant Suites",
+    title: "Stay in a Suite",
     description:
-      "Three- to six-bedroom villas with private pools and dedicated villa hosts, set apart from the main resort for complete privacy.",
-    image: "/images/villa-pool-dusk.jpg",
-    href: "/rooms/villa",
+      "A separate living area and private balcony, for stays that run a little longer.",
+    image: "/images/resort/suite-lounge.jpg",
+    href: "/rooms/suite",
   },
   {
     eyebrow: "Morning",
     title: "Sunrise Among the Vines",
     description:
       "Guided yoga and breathwork on the vineyard terraces, followed by a slow breakfast as the mist lifts.",
-    image: "/images/vineyard-sunrise.jpg",
-    href: "#sunrise",
+    image: "/images/exp-sunrise.jpg",
+    href: "/experiences#sunrise",
   },
   {
     eyebrow: "Dining",
     title: "Chef's Table Under the Canopy",
     description:
       "A multi-course dinner paired with regional wines, served at a long table among the vines.",
-    image: "/images/vineyard-dinner.jpg",
-    href: "#chefs-table",
+    image: "/images/resort/restaurant-window.jpg",
+    href: "/dining#vineyard-dinners",
   },
   {
     eyebrow: "Culture",
     title: "Evening Aarti at Panchavati",
     description:
       "A guided evening on the Godavari ghats, with the aarti, the old temples and local street food.",
-    image: "/images/river-ghat.jpg",
+    image: "/images/ramkund.jpg",
     href: "/explore#spiritual",
   },
 ];
@@ -72,12 +72,12 @@ export default function SeasonalExperiences() {
     <section id="experiences" className="scroll-mt-24 py-16">
       <Reveal className="mx-auto flex max-w-[1600px] flex-col items-start justify-between gap-6 px-6 sm:flex-row sm:items-end sm:px-10">
         <div className="max-w-xl">
-          <h2 className="font-serif text-3xl font-light text-foreground sm:text-4xl">
+          <h2 className="font-serif text-[1.75rem] font-light text-foreground sm:text-[2rem]">
             Seasonal Experiences
           </h2>
           <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-            Across the estate, discover new and noteworthy experiences that
-            provide an authentic connection to Nashik's wine country.
+            Harvest mornings, temple lamps at dusk and long tables as the seasons
+            turn.
           </p>
         </div>
         <div className="flex gap-3">
@@ -119,10 +119,10 @@ export default function SeasonalExperiences() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
               <div>
-                <p className="text-[11px] uppercase tracking-normal text-white/75">
+                <p className="text-label uppercase tracking-normal text-white/75">
                   {item.eyebrow}
                 </p>
-                <h3 className="mt-2 font-medium tracking-tight text-xl leading-snug">
+                <h3 className="mt-2 font-medium tracking-tight text-base sm:text-lg leading-snug">
                   {item.title}
                 </h3>
               </div>

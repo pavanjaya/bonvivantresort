@@ -5,15 +5,16 @@ import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
 import Emblem from "./Emblem";
 import Logo from "./Logo";
+import { RESERVATIONS } from "@/lib/stay";
 
 const NAV_LINKS = [
   { label: "Rooms & Suites", href: "/rooms" },
   { label: "Weddings", href: "/weddings" },
-  { label: "Dining", href: "/#dining" },
-  { label: "Wellness", href: "/#wellness" },
-  { label: "Experiences", href: "/#experiences" },
+  { label: "Dining", href: "/dining" },
+  { label: "Wellness", href: "/wellness" },
+  { label: "Experiences", href: "/experiences" },
   { label: "Explore Nashik", href: "/explore" },
-  { label: "Location", href: "/#visit" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -87,7 +88,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             <a
               href="/rooms#booking"
               onClick={closeMenu}
-              className={`rounded-full border px-4 py-2.5 text-xs uppercase tracking-normal transition-colors sm:px-6 ${
+              className={`rounded-full border px-4 py-2.5 text-button uppercase tracking-normal transition-colors sm:px-6 ${
                 open
                   ? "border-cta-foreground bg-cta-foreground text-footer hover:border-gold hover:bg-gold hover:text-cta-foreground"
                   : "border-cta bg-cta text-cta-foreground hover:border-accent hover:bg-accent"
@@ -137,7 +138,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block font-serif text-[clamp(1.75rem,min(7vh,10.5vw),4.5rem)] leading-[1.15] transition-colors hover:text-gold"
+                      className="block font-serif text-[clamp(1.5rem,min(6vh,9vw),3.5rem)] leading-[1.15] transition-colors hover:text-gold"
                     >
                       {link.label}
                     </a>
@@ -159,9 +160,14 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
               >
                 reservations@bonvivantresort.com
               </a>
-              <a href="tel:+912530000000" className="hover:text-cta-foreground">
-                +91 253 000 0000
-              </a>
+              {RESERVATIONS.phone ? (
+                <a
+                  href={`tel:${RESERVATIONS.phone.replace(/\s/g, "")}`}
+                  className="hover:text-cta-foreground"
+                >
+                  {RESERVATIONS.phone}
+                </a>
+              ) : null}
             </motion.div>
             </div>
           </motion.div>

@@ -8,6 +8,7 @@ import Facilities from "@/components/Facilities";
 import WorldGrid from "@/components/WorldGrid";
 import Footer from "@/components/Footer";
 import Reveal from "@/components/Reveal";
+import SplitFeature from "@/components/page/SplitFeature";
 
 export default function Home() {
   return (
@@ -20,6 +21,14 @@ export default function Home() {
         </Reveal>
         <TwoColumnFeature />
         <SeasonalExperiences />
+        <SplitFeature
+          image="/images/resort/bar.jpg"
+          alt="The restaurant and bar at Bon Vivant"
+          eyebrow="Dining"
+          title="Long tables, local wine"
+          text="Maharashtrian favourites, Indian classics and simple European plates, with dinner among the vines on request."
+          link={{ label: "Explore dining", href: "/dining" }}
+        />
         <DiscoverNashik />
         <Facilities />
         <WorldGrid />

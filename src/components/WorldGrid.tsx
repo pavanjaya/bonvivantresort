@@ -6,29 +6,28 @@ const CARDS = [
     eyebrow: "Vineyard Tours",
     title: "Walk the Estate",
     description:
-      "A guided walk through our vineyards and cellar, ending with a tasting of wines made from grapes grown right here in Nashik.",
-    image: "/images/wine-cellar.jpg",
+      "A guided walk through the vines and cellar, ending with a tasting of Nashik wines.",
+    image: "/images/harvest-grapes.jpg",
     cta: "Discover more",
-    href: "#vineyard-tours",
+    href: "/experiences#vineyard-walk",
     layout: "lg:col-span-2 lg:row-span-2",
   },
   {
-    eyebrow: "Bon Vivant Gift Card",
-    title: "Thoughtful Gestures",
-    description:
-      "A Bon Vivant Gift Card is the perfect token of gratitude.",
-    image: "/images/gift-boxes.jpg",
-    cta: "Shop now",
-    href: "#gift-card",
+    eyebrow: "Wellness",
+    title: "Time at the Spa",
+    description: "Ayurvedic therapies, massages and morning yoga.",
+    image: "/images/garden-spa.jpg",
+    cta: "View treatments",
+    href: "/wellness",
     layout: "",
   },
   {
-    eyebrow: "Bon Vivant Boutique",
-    title: "The Table Linens Edit",
-    description: "Hand-loomed linens and tableware, made for gathering.",
-    image: "/images/table-linens.jpg",
-    cta: "Shop now",
-    href: "#boutique",
+    eyebrow: "Find Us",
+    title: "Getting Here",
+    description: "By road from Mumbai and Pune, or via Nashik's station and airport.",
+    image: "/images/resort/night-exterior.jpg",
+    cta: "Plan the journey",
+    href: "/contact#getting-here",
     layout: "",
   },
 ];
@@ -37,11 +36,11 @@ export default function WorldGrid() {
   return (
     <section className="mx-auto max-w-[1600px] px-6 py-16 sm:px-10">
       <Reveal className="max-w-xl">
-        <h2 className="font-serif text-3xl font-light text-foreground sm:text-4xl">
+        <h2 className="font-serif text-[1.75rem] font-light text-foreground sm:text-[2rem]">
           Beyond Your Room
         </h2>
         <p className="mt-3 text-sm leading-relaxed text-foreground/70">
-          Tours, gifts and keepsakes from the estate.
+          Vineyard walks, spa time and the way here.
         </p>
       </Reveal>
 
@@ -57,10 +56,10 @@ export default function WorldGrid() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/5" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                <p className="text-[11px] uppercase tracking-normal text-white/70">
+                <p className="text-label uppercase tracking-normal text-white/70">
                   {card.eyebrow}
                 </p>
-                <h3 className="mt-1 font-medium tracking-tight text-xl">
+                <h3 className="mt-1 font-medium tracking-tight text-base sm:text-lg">
                   {card.title}
                 </h3>
                 <p className="mt-2 line-clamp-2 max-w-md text-sm text-white/80">
@@ -68,7 +67,7 @@ export default function WorldGrid() {
                 </p>
                 <a
                   href={card.href}
-                  className="mt-3 inline-block rounded-full border border-white/60 px-5 py-2 text-xs uppercase tracking-normal transition-colors hover:bg-white hover:text-foreground"
+                  className="mt-3 inline-block rounded-full border border-white/60 px-5 py-2 text-button uppercase tracking-normal transition-colors hover:bg-white hover:text-foreground"
                 >
                   {card.cta}
                 </a>

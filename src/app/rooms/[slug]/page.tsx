@@ -1,10 +1,43 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { ArrowLeft, BedDouble, Check, Eye, Maximize, Users } from "lucide-react";
+import {
+  Armchair,
+  Bathtub,
+  Bed,
+  Broom,
+  CloudRain,
+  Coffee,
+  CoatHanger,
+  Eye,
+  LockKey,
+  Snowflake,
+  Sun,
+  UsersThree,
+  Wine,
+  WifiHigh,
+} from "@phosphor-icons/react/dist/ssr";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import CardImage from "@/components/CardImage";
+import Reveal from "@/components/Reveal";
+import ClosingBanner from "@/components/page/ClosingBanner";
+import PageHero from "@/components/page/PageHero";
 import { ROOMS, getRoomBySlug } from "@/lib/rooms";
+
+const AMENITY_ICONS: Record<string, typeof Wine> = {
+  "Rain shower": CloudRain,
+  Minibar: Wine,
+  "Air conditioning": Snowflake,
+  "High-speed WiFi": WifiHigh,
+  "In-room safe": LockKey,
+  "Tea & coffee maker": Coffee,
+  "Daily housekeeping": Broom,
+  "Separate living area": Armchair,
+  "Private balcony": Sun,
+  "Soaking tub": Bathtub,
+  Daybed: Bed,
+  "Bathrobe & slippers": CoatHanger,
+};
 
 export function generateStaticParams() {
   return ROOMS.map((room) => ({ slug: room.slug }));
@@ -18,10 +51,7 @@ export async function generateMetadata({
   const { slug } = await params;
   const room = getRoomBySlug(slug);
   if (!room) return {};
-  return {
-    title: `${room.name} — Bon Vivant Resort & Spa`,
-    description: room.description,
-  };
+  return { title: room.name, description: room.description };
 }
 
 export default async function RoomDetailPage({
@@ -37,113 +67,115 @@ export default async function RoomDetailPage({
   }
 
   const specs = [
-    { icon: Maximize, label: `${room.sizeSqm} m²` },
-    { icon: Users, label: `Up to ${room.maxGuests} guests` },
-    { icon: BedDouble, label: room.bedConfig },
-    { icon: Eye, label: room.view },
+    { icon: UsersThree, label: "Guests", value: `Up to ${room.maxGuests}` },
+    { icon: Bed, label: "Bed", value: room.bedConfig },
+    { icon: Eye, label: "View", value: room.view },
   ];
+  const others = ROOMS.filter((other) => other.slug !== room.slug);
 
   return (
     <>
-      <Header />
+      <Header overlay />
       <main className="flex-1">
-        <section className="w-full px-4 pt-4 sm:px-8 sm:pt-8">
-          <div className="relative h-[50vh] min-h-[320px] w-full overflow-hidden sm:h-[60vh]">
-            <CardImage
-              src={room.image}
-              alt={room.name}
-              tone={room.tone}
-              className="h-full w-full"
-              sizes="100vw"
-              priority
-            />
-          </div>
-        </section>
+        <PageHero
+          image={room.image}
+          alt={room.name}
+          title={room.name}
+          line={room.description}
+        />
 
-        <section className="mx-auto max-w-[1600px] px-6 pt-8 sm:px-10">
+        <Reveal className="mx-auto max-w-2xl px-6 py-20 text-center lg:py-28">
           <a
             href="/rooms"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-normal text-foreground/60 hover:text-foreground"
+            className="text-label uppercase text-muted underline decoration-gold underline-offset-4 hover:text-foreground"
           >
-            <ArrowLeft size={14} />
-            Rooms &amp; Suites
+            All rooms and suites
           </a>
-
-          <div className="mt-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
-            <div>
-              <p className="text-[11px] uppercase tracking-normal text-muted">
-                {room.roomCount} Rooms Available
-              </p>
-              <h1 className="mt-3 font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl">
-                {room.name}
-              </h1>
-            </div>
-            <div className="shrink-0 text-left sm:text-right">
-              <p className="font-medium tracking-tight text-3xl text-foreground">
-                ${room.pricePerNight.toLocaleString()}
-              </p>
-              <p className="text-[11px] uppercase tracking-normal text-muted">
-                per night
-              </p>
-            </div>
-          </div>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-border/80 py-5 text-xs uppercase tracking-normal text-foreground/70">
-            {specs.map((spec) => (
-              <span key={spec.label} className="flex items-center gap-2">
-                <spec.icon size={15} />
-                {spec.label}
-              </span>
-            ))}
-          </div>
-
-          <p className="mt-8 max-w-2xl text-sm leading-relaxed text-foreground/70">
+          <p className="mt-6 text-sm leading-loose text-foreground/70">
             {room.longDescription}
           </p>
-        </section>
-
-        <section className="mx-auto max-w-[1600px] px-6 py-14 sm:px-10">
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-4">
-            {room.galleryImages.map((src, i) => (
-              <CardImage
-                key={src}
-                src={src}
-                alt={`${room.name} photo ${i + 1}`}
-                tone={room.gallery[i]}
-                className="aspect-square w-full"
-                sizes="(min-width: 640px) 25vw, 50vw"
-              />
+          {room.pricePerNight ? (
+            <p className="mt-6 font-serif text-2xl font-light text-foreground">
+              ₹{room.pricePerNight.toLocaleString("en-IN")}
+              <span className="ml-2 font-sans text-label uppercase text-muted">
+                per night
+              </span>
+            </p>
+          ) : null}
+          <dl className="mt-12 grid grid-cols-3 divide-x divide-border border-y border-border py-8">
+            {specs.map((spec) => (
+              <div key={spec.label} className="flex flex-col items-center px-3">
+                <spec.icon size={36} weight="thin" aria-hidden className="text-gold" />
+                <dt className="mt-3 text-label uppercase text-muted">
+                  {spec.label}
+                </dt>
+                <dd className="mt-1 text-sm text-foreground">{spec.value}</dd>
+              </div>
             ))}
-          </div>
+          </dl>
+        </Reveal>
+
+        <section className="mx-auto grid max-w-[1600px] gap-3 px-3 sm:grid-cols-2 sm:gap-4 sm:px-10">
+          {room.galleryImages.map((src, i) => (
+            <CardImage
+              key={src}
+              src={src}
+              alt={`${room.name} photo ${i + 1}`}
+              tone={room.gallery[i]}
+              className="aspect-[4/3] w-full"
+              sizes="(min-width: 640px) 50vw, 100vw"
+            />
+          ))}
         </section>
 
-        <section className="mx-auto max-w-[1600px] px-6 pb-14 sm:px-10">
-          <h2 className="font-serif text-2xl font-light text-foreground">
-            Amenities
-          </h2>
-          <ul className="mt-6 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2 lg:grid-cols-3">
-            {room.amenities.map((amenity) => (
-              <li
-                key={amenity}
-                className="flex items-center gap-2.5 text-sm text-foreground/80"
+        <section className="mx-auto max-w-[1100px] px-6 py-24 text-center sm:px-10">
+          <Reveal>
+            <h2 className="font-serif text-[1.75rem] font-light text-foreground sm:text-[2rem]">
+              In your room
+            </h2>
+            <ul className="mt-14 flex flex-wrap justify-center gap-y-10">
+              {room.amenities.map((amenity) => {
+                const Icon = AMENITY_ICONS[amenity] ?? Bed;
+                return (
+                  <li
+                    key={amenity}
+                    className="flex w-1/2 flex-col items-center gap-3 px-2 sm:w-1/5"
+                  >
+                    <Icon size={38} weight="thin" aria-hidden className="text-gold" />
+                    <span className="text-sm text-foreground/80">{amenity}</span>
+                  </li>
+                );
+              })}
+            </ul>
+          </Reveal>
+        </section>
+
+        {others.map((other) => (
+          <section key={other.slug} className="bg-[#ece5d3]">
+            <p className="py-12 text-center text-sm text-foreground/70">
+              Looking for something else?{" "}
+              <a
+                href={`/rooms/${other.slug}`}
+                className="text-foreground underline decoration-gold underline-offset-4 hover:text-cta"
               >
-                <Check size={15} className="shrink-0 text-cta" />
-                {amenity}
-              </li>
-            ))}
-          </ul>
-        </section>
+                See the {other.name}
+              </a>
+            </p>
+          </section>
+        ))}
 
-        <section className="mx-auto flex max-w-[1600px] justify-center px-6 pb-16 sm:px-10">
-          <a
-            href={`/rooms?type=${room.slug}#booking`}
-            className="rounded-full bg-cta px-10 py-4 text-xs uppercase tracking-normal text-cta-foreground transition-colors hover:bg-accent"
-          >
-            Reserve This Room
-          </a>
-        </section>
+        <ClosingBanner
+          image="/images/resort/pool.jpg"
+          alt="The pool and loungers at Bon Vivant"
+          title={`Reserve the ${room.name}`}
+          text="Choose your dates and tell us how many are coming."
+          primary={{
+            label: "Choose dates",
+            href: `/rooms?type=${room.slug}#booking`,
+          }}
+        />
       </main>
-      <Footer />
+      <Footer showCta={false} />
     </>
   );
 }

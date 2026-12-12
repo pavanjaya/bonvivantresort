@@ -26,7 +26,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
     items: [
       {
         name: "Sula Vineyards",
-        image: "/images/vineyard-sunrise.jpg",
+        image: "/images/sula-vineyards.jpg",
         distance: "~15 km",
         description:
           "India's best-known winery. Take a vineyard tour, taste the range and stay for lunch overlooking the lake.",
@@ -34,7 +34,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
       },
       {
         name: "Vallonné Vineyards",
-        image: "/images/vineyard-dinner.jpg",
+        image: "/images/vallonne-vineyards.jpg",
         distance: "~20 km",
         description:
           "A quieter, boutique estate known for its tasting room and relaxed terrace dining.",
@@ -42,7 +42,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
       },
       {
         name: "Harvest season",
-        image: "/images/vineyard-terraces.jpg",
+        image: "/images/harvest-grapes.jpg",
         distance: "Feb – Apr",
         description:
           "Grape-picking and crush season, when estates run harvest walks and grape-stomping experiences.",
@@ -58,7 +58,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
     items: [
       {
         name: "Trimbakeshwar Temple",
-        image: "/images/temple-india.jpg",
+        image: "/images/trimbakeshwar.jpg",
         distance: "~30 km",
         description:
           "An ancient Shiva temple and one of the twelve Jyotirlingas, at the foot of the Brahmagiri hills and the source of the Godavari.",
@@ -66,7 +66,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
       },
       {
         name: "Panchavati & Ramkund",
-        image: "/images/river-ghat.jpg",
+        image: "/images/ramkund.jpg",
         distance: "In the city",
         description:
           "The riverside heart of old Nashik, with ghats, small temples and the evening aarti on the Godavari.",
@@ -74,7 +74,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
       },
       {
         name: "Kalaram Temple",
-        image: "/images/stone-temple.jpg",
+        image: "/images/kalaram.jpg",
         distance: "In the city",
         description:
           "A black-stone temple of Lord Rama in Panchavati, famous for its carved architecture.",
@@ -89,7 +89,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
     items: [
       {
         name: "Pandavleni Caves",
-        image: "/images/pandavleni-caves.jpg",
+        image: "/images/pandavleni.jpg",
         distance: "~8 km",
         description:
           "Buddhist rock-cut caves from the 1st century BCE on a hill outside the city, with sweeping views from the top.",
@@ -113,7 +113,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
     items: [
       {
         name: "Igatpuri",
-        image: "/images/green-waterfall.jpg",
+        image: "/images/igatpuri.jpg",
         distance: "~45 km",
         description:
           "A cool hill town in the Western Ghats, known for misty views and the Vipassana centre.",
@@ -121,7 +121,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
       },
       {
         name: "Bhandardara",
-        image: "/images/lake-waterfall.jpg",
+        image: "/images/bhandardara.jpg",
         distance: "~70 km",
         description:
           "Lake, waterfalls and the Randha Falls, with starry night skies and a camping scene.",
@@ -129,7 +129,7 @@ export const ATTRACTION_GROUPS: AttractionGroup[] = [
       },
       {
         name: "Saptashrungi",
-        image: "/images/gopuram.jpg",
+        image: "/images/saptashrungi.jpg",
         distance: "~60 km",
         description:
           "A hilltop temple of the goddess, reached by a long stairway and a scenic drive.",
@@ -182,10 +182,15 @@ export const EVENTS = [
 ];
 
 // Approximate distances and times. Verify before launch.
-export const GETTING_HERE = [
-  { from: "Nashik Airport (ISK)", detail: "Around 24 km, about 45 minutes by road" },
-  { from: "Nashik Road railway station", detail: "Around 20 km, about 40 minutes" },
-  { from: "Mumbai", detail: "Around 170 km, about 3.5 to 4 hours by road" },
-  { from: "Pune", detail: "Around 210 km, about 4.5 hours by road" },
-  { from: "Shirdi", detail: "Around 90 km, about 2 hours by road" },
+export const GETTING_HERE: {
+  from: string;
+  mode: "train" | "air" | "road";
+  time: string;
+  distance: string;
+}[] = [
+  { from: "Nashik Road station", mode: "train", time: "40 min", distance: "20 km" },
+  { from: "Nashik Airport", mode: "air", time: "45 min", distance: "24 km" },
+  { from: "Shirdi", mode: "road", time: "2 hrs", distance: "90 km" },
+  { from: "Mumbai", mode: "road", time: "3.5 to 4 hrs", distance: "170 km" },
+  { from: "Pune", mode: "road", time: "4.5 hrs", distance: "210 km" },
 ];

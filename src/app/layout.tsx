@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Noto_Sans, Playfair_Display } from "next/font/google";
 import "./globals.css";
+import { Analytics } from "@vercel/analytics/next";
+import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const bodyFont = Noto_Sans({
   variable: "--font-body",
@@ -10,13 +12,39 @@ const bodyFont = Noto_Sans({
 const displayFont = Playfair_Display({
   variable: "--font-display",
   subsets: ["latin"],
-  style: ["normal", "italic"],
+  style: ["normal"],
 });
 
+const DESCRIPTION =
+  "A 70-room resort set among the vineyards of Nashik, dedicated to the art of living well. Rooms, dining, wellness and weddings.";
+
 export const metadata: Metadata = {
-  title: "Bon Vivant Resort & Spa — Nashik",
-  description:
-    "Bon Vivant — a 70-room resort set among the vineyards of Nashik, dedicated to the art of living well. Discover rooms, dining, and wellness experiences.",
+  metadataBase: new URL(SITE_URL),
+  title: {
+    default: "Bon Vivant Resort & Spa, Nashik",
+    template: "%s | Bon Vivant",
+  },
+  description: DESCRIPTION,
+  openGraph: { siteName: SITE_NAME, locale: "en_IN", type: "website" },
+  twitter: { card: "summary_large_image" },
+};
+
+// Hotel details for search engines. Add telephone, street address and price
+// range once the resort confirms them.
+const HOTEL = {
+  "@context": "https://schema.org",
+  "@type": "Hotel",
+  name: SITE_NAME,
+  url: SITE_URL,
+  description: DESCRIPTION,
+  image: `${SITE_URL}/hero-poster.jpg`,
+  numberOfRooms: 70,
+  address: {
+    "@type": "PostalAddress",
+    addressLocality: "Nashik",
+    addressRegion: "Maharashtra",
+    addressCountry: "IN",
+  },
 };
 
 export default function RootLayout({
@@ -29,7 +57,16 @@ export default function RootLayout({
       lang="en"
       className={`${bodyFont.variable} ${displayFont.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify(HOTEL).replace(/</g, "\\u003c"),
+          }}
+        />
+        <Analytics />
+      </body>
     </html>
   );
 }

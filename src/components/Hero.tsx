@@ -63,15 +63,22 @@ export default function Hero() {
       >
         <video
           ref={videoRef}
-          src="/hero-video.mp4"
-          poster="/hero.png"
+          poster="/hero-poster.jpg"
           autoPlay
           loop
           muted
           playsInline
           preload="auto"
           className="h-full w-full object-cover"
-        />
+        >
+          {/* Upright phones get a centre crop of the same film, a fifth the size. */}
+          <source
+            src="/hero-video-mobile.mp4"
+            type="video/mp4"
+            media="(max-width: 767px) and (orientation: portrait)"
+          />
+          <source src="/hero-video.mp4" type="video/mp4" />
+        </video>
       </motion.div>
 
       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-black/30" />
@@ -80,7 +87,7 @@ export default function Hero() {
         className="absolute inset-x-0 bottom-0 px-6 pb-12 text-white sm:px-10 sm:pb-16"
         style={{ y: reduce ? 0 : textY, opacity: reduce ? 1 : textOpacity }}
       >
-        <h1 className="font-serif text-5xl font-light leading-[1.04] sm:text-6xl lg:text-7xl">
+        <h1 className="font-serif text-4xl font-light leading-[1.08] sm:text-5xl lg:text-6xl">
           <span className="block overflow-hidden pb-[0.08em]">
             <motion.span
               className="block"
@@ -93,7 +100,7 @@ export default function Hero() {
           </span>
           <span className="block overflow-hidden pb-[0.08em]">
             <motion.span
-              className="block italic"
+              className="block"
               initial={reduce ? false : { y: "110%" }}
               animate={{ y: 0 }}
               transition={{ duration: 1.2, delay: 0.5, ease: EASE }}
@@ -104,7 +111,7 @@ export default function Hero() {
         </h1>
 
         <motion.p
-          className="mt-6 max-w-md text-base leading-relaxed text-white/85 sm:text-lg"
+          className="mt-6 max-w-md text-sm leading-relaxed text-white/85 sm:text-base"
           initial={reduce ? false : { opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.05, ease: EASE }}

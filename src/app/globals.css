@@ -3,9 +3,9 @@
 :root {
   --background: #f6f2e9;
   --foreground: #1d1c18;
-  --muted: #7a7364;
+  --muted: #6b6457;
   --border: #e3ddcc;
-  --accent: #6e2b36;
+  --accent: #351218;
   --accent-foreground: #f6f2e9;
   --cta: #551f27;
   --cta-foreground: #f6f2e9;
@@ -28,6 +28,18 @@
   --font-serif: var(--font-display);
 }
 
+/* Small uppercase labels above headings. */
+@utility text-label {
+  font-size: 0.6875rem;
+  line-height: 1.5;
+}
+
+/* Buttons. */
+@utility text-button {
+  font-size: 0.75rem;
+  line-height: 1.4;
+}
+
 body {
   background: var(--background);
   color: var(--foreground);
@@ -36,4 +48,90 @@ body {
 ::selection {
   background: var(--accent);
   color: var(--accent-foreground);
+}
+
+/* Booking calendar in the brand colours. */
+.booking-calendar .rdp-root {
+  --rdp-accent-color: var(--cta);
+  --rdp-accent-background-color: #ece5d3;
+  --rdp-day-width: 40px;
+  --rdp-day-height: 40px;
+  --rdp-day_button-width: 38px;
+  --rdp-day_button-height: 38px;
+  font-size: 0.875rem;
+}
+
+.booking-calendar .rdp-months {
+  flex-wrap: nowrap;
+  gap: 2rem;
+}
+
+.booking-calendar .rdp-month_caption {
+  justify-content: center;
+  font-family: var(--font-display);
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.booking-calendar .rdp-caption_label {
+  font-size: 1rem;
+  font-weight: 400;
+}
+
+.booking-calendar .rdp-weekday {
+  color: var(--muted);
+  font-weight: 400;
+}
+
+.booking-calendar .rdp-today:not(.rdp-selected) {
+  color: var(--gold);
+}
+
+.booking-calendar .rdp-selected {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+/* Anything clickable shows the hand cursor. */
+@layer base {
+  button:not(:disabled),
+  summary,
+  select,
+  label[for],
+  [role="button"]:not([aria-disabled="true"]),
+  input[type="date"]::-webkit-calendar-picker-indicator {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    cursor: not-allowed;
+  }
+}
+
+.booking-calendar .rdp-day_button:not(:disabled) {
+  cursor: pointer;
+}
+
+.booking-calendar
+  .rdp-day:not(.rdp-selected):not(.rdp-disabled)
+  .rdp-day_button:hover {
+  background: var(--cta);
+  color: var(--cta-foreground);
+}
+
+/* Stay details open smoothly where the browser supports it. */
+.stay-accordion {
+  interpolate-size: allow-keywords;
+}
+
+.stay-accordion details::details-content {
+  block-size: 0;
+  overflow: clip;
+  transition:
+    block-size 0.4s ease,
+    content-visibility 0.4s allow-discrete;
+}
+
+.stay-accordion details[open]::details-content {
+  block-size: auto;
 }
