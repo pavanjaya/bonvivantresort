@@ -15,7 +15,7 @@ export default function FooterNewsletter() {
       />
       <button
         type="submit"
-        className="m-1 shrink-0 rounded-full bg-cta-foreground px-6 py-3 text-xs uppercase tracking-[0.15em] text-footer transition-colors hover:bg-gold hover:text-cta-foreground"
+        className="m-1 shrink-0 rounded-full bg-cta-foreground px-6 py-3 text-xs uppercase tracking-normal text-footer transition-colors hover:bg-gold hover:text-cta-foreground"
       >
         Sign up
       </button>

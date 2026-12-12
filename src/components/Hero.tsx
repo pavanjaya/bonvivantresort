@@ -109,7 +109,7 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 1, delay: 1.05, ease: EASE }}
         >
-          A 70-room resort among the vineyards of Nashik, India.
+          A wine country resort in Nashik, India.
         </motion.p>
       </motion.div>
 

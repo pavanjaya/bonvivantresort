@@ -1,101 +1,94 @@
-import {
-  Baby,
-  Car,
-  Dumbbell,
-  Flower2,
-  PartyPopper,
-  UtensilsCrossed,
-  Waves,
-  Wine,
-} from "lucide-react";
 import Reveal from "./Reveal";
 
 // Placeholder list: replace with the resort's actual facilities.
 const FACILITIES = [
   {
-    icon: Waves,
     title: "Swimming Pool",
     description: "A landscaped pool with loungers and poolside service.",
   },
   {
-    icon: Flower2,
     title: "Spa & Wellness",
     description: "Treatment rooms, steam and guided wellness programmes.",
   },
   {
-    icon: UtensilsCrossed,
     title: "Restaurant & Bar",
     description: "All-day dining with a wine list drawn from Nashik.",
   },
   {
-    icon: Wine,
     title: "Wine Cellar",
     description: "A tasting room and cellar walks on the estate.",
   },
   {
-    icon: PartyPopper,
     title: "Events & Lawns",
     description: "Open lawns and banquet space for weddings and gatherings.",
   },
   {
-    icon: Dumbbell,
     title: "Fitness Centre",
     description: "A well-equipped gym open from early morning.",
   },
   {
-    icon: Baby,
     title: "Family Friendly",
     description: "A kids' play area and family-sized rooms and villas.",
   },
   {
-    icon: Car,
     title: "Airport Transfers",
     description: "Pick-up from Nashik Airport and the railway station.",
   },
 ];
 
+// The four-point star from the Bon Vivant emblem.
+function Star() {
+  return (
+    <svg
+      viewBox="115 106 176 176"
+      aria-hidden="true"
+      className="mx-auto h-5 w-5 text-gold"
+      fill="currentColor"
+    >
+      <path d="M202.99 106.07L221.065 154.937C222.828 159.686 225.595 163.999 229.177 167.581C232.759 171.163 237.072 173.93 241.821 175.693L290.688 193.769L241.821 211.844C237.069 213.602 232.754 216.367 229.171 219.95C225.589 223.533 222.823 227.848 221.065 232.6L202.99 281.439L184.914 232.6C183.162 227.849 180.403 223.534 176.825 219.951C173.247 216.368 168.935 213.602 164.187 211.844L115.32 193.769L164.187 175.693C168.932 173.93 173.241 171.162 176.819 167.58C180.396 163.998 183.157 159.685 184.914 154.937L202.99 106.07Z" />
+    </svg>
+  );
+}
+
 export default function Facilities() {
   return (
     <section className="bg-[#ece5d3]">
-      <div className="mx-auto grid max-w-[1600px] gap-12 px-6 py-16 sm:px-10 lg:grid-cols-3 lg:gap-16 lg:py-24">
+      <div className="mx-auto max-w-[1280px] px-6 py-20 text-center sm:px-10 lg:py-28">
         <Reveal>
-          <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+          <p className="text-[11px] uppercase tracking-normal text-muted">
             At the resort
           </p>
           <h2 className="mt-3 font-serif text-3xl font-light text-foreground sm:text-4xl">
             Everything you <span className="italic">need</span>
           </h2>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-foreground/70">
-            Seventy rooms and a full set of facilities, so a long weekend or a
+          <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-foreground/70">
+            Pool, spa, dining and more on the estate, so a long weekend or a
             week among the vines feels effortless.
           </p>
+        </Reveal>
+
+        <div className="mt-16 grid grid-cols-2 gap-x-6 gap-y-14 lg:grid-cols-4 lg:gap-x-10">
+          {FACILITIES.map((item, i) => (
+            <Reveal key={item.title} delay={(i % 4) * 0.1}>
+              <Star />
+              <h3 className="mt-5 text-base font-medium tracking-tight text-foreground sm:text-lg">
+                {item.title}
+              </h3>
+              <p className="mx-auto mt-2 max-w-[15rem] text-sm leading-relaxed text-foreground/65">
+                {item.description}
+              </p>
+            </Reveal>
+          ))}
+        </div>
+
+        <Reveal>
           <a
             href="/rooms"
-            className="mt-8 inline-block rounded-full border border-foreground/40 px-8 py-3 text-xs uppercase tracking-[0.15em] text-foreground transition-colors hover:bg-foreground hover:text-background"
+            className="mt-16 inline-block rounded-full border border-foreground/40 px-8 py-3 text-xs uppercase tracking-normal text-foreground transition-colors hover:bg-foreground hover:text-background"
           >
             View rooms
           </a>
         </Reveal>
-
-        <div className="grid grid-cols-1 gap-x-10 gap-y-9 sm:grid-cols-2 lg:col-span-2">
-          {FACILITIES.map((item, i) => (
-            <Reveal key={item.title} delay={(i % 2) * 0.1}>
-              <div className="flex items-start gap-4">
-                <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-full border border-foreground/25 text-foreground">
-                  <item.icon size={20} strokeWidth={1.5} />
-                </span>
-                <div>
-                  <h3 className="font-serif text-xl text-foreground">
-                    {item.title}
-                  </h3>
-                  <p className="mt-1 text-sm leading-relaxed text-foreground/70">
-                    {item.description}
-                  </p>
-                </div>
-              </div>
-            </Reveal>
-          ))}
-        </div>
       </div>
     </section>
   );

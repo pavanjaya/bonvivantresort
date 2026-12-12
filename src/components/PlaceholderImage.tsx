@@ -31,7 +31,7 @@ export default function PlaceholderImage({
         }}
       />
       {label ? (
-        <span className="absolute bottom-3 right-3 text-[10px] uppercase tracking-[0.15em] text-white/50">
+        <span className="absolute bottom-3 right-3 text-[10px] uppercase tracking-normal text-white/50">
           {label}
         </span>
       ) : null}

@@ -1,6 +1,6 @@
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import FeaturedStory from "@/components/FeaturedStory";
+import Intro from "@/components/Intro";
 import TwoColumnFeature from "@/components/TwoColumnFeature";
 import SeasonalExperiences from "@/components/SeasonalExperiences";
 import DiscoverNashik from "@/components/DiscoverNashik";
@@ -16,7 +16,7 @@ export default function Home() {
       <main className="flex-1">
         <Hero />
         <Reveal>
-          <FeaturedStory />
+          <Intro />
         </Reveal>
         <TwoColumnFeature />
         <SeasonalExperiences />

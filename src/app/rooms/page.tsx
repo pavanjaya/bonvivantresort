@@ -25,7 +25,7 @@ export default async function RoomsPage({
       <Header />
       <main className="flex-1">
         <section className="mx-auto max-w-[1600px] px-6 pt-14 pb-8 sm:px-10">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+          <p className="text-[11px] uppercase tracking-normal text-muted">
             70 Rooms &amp; Suites
           </p>
           <h1 className="mt-3 max-w-2xl font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl">

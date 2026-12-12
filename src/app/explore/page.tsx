@@ -21,7 +21,7 @@ export default function ExplorePage() {
       <Header />
       <main className="flex-1">
         <section className="mx-auto max-w-[1600px] px-6 pt-14 pb-10 sm:px-10">
-          <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+          <p className="text-[11px] uppercase tracking-normal text-muted">
             Around the Resort
           </p>
           <h1 className="mt-3 max-w-2xl font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl">
@@ -32,7 +32,7 @@ export default function ExplorePage() {
             the Western Ghats, all within an easy drive of Bon Vivant. Our
             concierge can plan any of these for you.
           </p>
-          <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-[0.15em] text-foreground/70">
+          <nav className="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs uppercase tracking-normal text-foreground/70">
             {ATTRACTION_GROUPS.map((group) => (
               <a
                 key={group.id}
@@ -78,10 +78,10 @@ export default function ExplorePage() {
                     tone={item.tone}
                     className="aspect-[4/3] w-full"
                   />
-                  <p className="mt-4 text-[11px] uppercase tracking-[0.2em] text-muted">
+                  <p className="mt-4 text-[11px] uppercase tracking-normal text-muted">
                     {item.distance}
                   </p>
-                  <h3 className="mt-2 font-serif text-xl font-light text-foreground">
+                  <h3 className="mt-2 font-medium tracking-tight text-xl text-foreground">
                     {item.name}
                   </h3>
                   <p className="mt-2 text-sm leading-relaxed text-foreground/70">
@@ -103,10 +103,10 @@ export default function ExplorePage() {
           <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-3">
             {SEASONS.map((season) => (
               <div key={season.title} className="border-t border-foreground/20 pt-5">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+                <p className="text-[11px] uppercase tracking-normal text-muted">
                   {season.period}
                 </p>
-                <h3 className="mt-2 font-serif text-xl font-light text-foreground">
+                <h3 className="mt-2 font-medium tracking-tight text-xl text-foreground">
                   {season.title}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/70">
@@ -124,10 +124,10 @@ export default function ExplorePage() {
           <div className="mt-8 grid grid-cols-1 gap-8 sm:grid-cols-3">
             {EVENTS.map((event) => (
               <div key={event.name} className="border-t border-foreground/20 pt-5">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+                <p className="text-[11px] uppercase tracking-normal text-muted">
                   {event.when}
                 </p>
-                <h3 className="mt-2 font-serif text-xl font-light text-foreground">
+                <h3 className="mt-2 font-medium tracking-tight text-xl text-foreground">
                   {event.name}
                 </h3>
                 <p className="mt-2 text-sm leading-relaxed text-foreground/70">
@@ -161,7 +161,7 @@ export default function ExplorePage() {
         <section className="mx-auto flex max-w-[1600px] justify-center px-6 pb-20 pt-8 sm:px-10">
           <a
             href="/rooms"
-            className="rounded-full bg-cta px-10 py-4 text-xs uppercase tracking-[0.15em] text-cta-foreground transition-colors hover:bg-accent"
+            className="rounded-full bg-cta px-10 py-4 text-xs uppercase tracking-normal text-cta-foreground transition-colors hover:bg-accent"
           >
             Plan Your Stay
           </a>

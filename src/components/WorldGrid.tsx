@@ -57,10 +57,10 @@ export default function WorldGrid() {
               />
               <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-black/5" />
               <div className="absolute inset-x-0 bottom-0 p-5 text-white sm:p-6">
-                <p className="text-[11px] uppercase tracking-[0.2em] text-white/70">
+                <p className="text-[11px] uppercase tracking-normal text-white/70">
                   {card.eyebrow}
                 </p>
-                <h3 className="mt-1 font-serif text-xl sm:text-2xl">
+                <h3 className="mt-1 font-medium tracking-tight text-xl">
                   {card.title}
                 </h3>
                 <p className="mt-2 line-clamp-2 max-w-md text-sm text-white/80">
@@ -68,7 +68,7 @@ export default function WorldGrid() {
                 </p>
                 <a
                   href={card.href}
-                  className="mt-3 inline-block rounded-full border border-white/60 px-5 py-2 text-xs uppercase tracking-[0.15em] transition-colors hover:bg-white hover:text-foreground"
+                  className="mt-3 inline-block rounded-full border border-white/60 px-5 py-2 text-xs uppercase tracking-normal transition-colors hover:bg-white hover:text-foreground"
                 >
                   {card.cta}
                 </a>

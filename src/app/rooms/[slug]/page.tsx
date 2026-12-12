@@ -63,7 +63,7 @@ export default async function RoomDetailPage({
         <section className="mx-auto max-w-[1600px] px-6 pt-8 sm:px-10">
           <a
             href="/rooms"
-            className="inline-flex items-center gap-2 text-xs uppercase tracking-[0.15em] text-foreground/60 hover:text-foreground"
+            className="inline-flex items-center gap-2 text-xs uppercase tracking-normal text-foreground/60 hover:text-foreground"
           >
             <ArrowLeft size={14} />
             Rooms &amp; Suites
@@ -71,7 +71,7 @@ export default async function RoomDetailPage({
 
           <div className="mt-4 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
-              <p className="text-[11px] uppercase tracking-[0.2em] text-muted">
+              <p className="text-[11px] uppercase tracking-normal text-muted">
                 {room.roomCount} Rooms Available
               </p>
               <h1 className="mt-3 font-serif text-4xl font-light leading-tight text-foreground sm:text-5xl">
@@ -79,16 +79,16 @@ export default async function RoomDetailPage({
               </h1>
             </div>
             <div className="shrink-0 text-left sm:text-right">
-              <p className="font-serif text-3xl font-light text-foreground">
+              <p className="font-medium tracking-tight text-3xl text-foreground">
                 ${room.pricePerNight.toLocaleString()}
               </p>
-              <p className="text-[11px] uppercase tracking-[0.15em] text-muted">
+              <p className="text-[11px] uppercase tracking-normal text-muted">
                 per night
               </p>
             </div>
           </div>
 
-          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-border/80 py-5 text-xs uppercase tracking-[0.1em] text-foreground/70">
+          <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-border/80 py-5 text-xs uppercase tracking-normal text-foreground/70">
             {specs.map((spec) => (
               <span key={spec.label} className="flex items-center gap-2">
                 <spec.icon size={15} />
@@ -137,7 +137,7 @@ export default async function RoomDetailPage({
         <section className="mx-auto flex max-w-[1600px] justify-center px-6 pb-16 sm:px-10">
           <a
             href={`/rooms?type=${room.slug}#booking`}
-            className="rounded-full bg-cta px-10 py-4 text-xs uppercase tracking-[0.15em] text-cta-foreground transition-colors hover:bg-accent"
+            className="rounded-full bg-cta px-10 py-4 text-xs uppercase tracking-normal text-cta-foreground transition-colors hover:bg-accent"
           >
             Reserve This Room
           </a>

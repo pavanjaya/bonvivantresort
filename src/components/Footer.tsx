@@ -4,6 +4,7 @@ import SocialIcon, { SocialPlatform } from "./SocialIcon";
 
 const EXPLORE = [
   { label: "Rooms & Suites", href: "/rooms" },
+  { label: "Weddings & Meetings", href: "/weddings" },
   { label: "Explore Nashik", href: "/explore" },
   { label: "Wine & Vineyards", href: "/explore#wine" },
   { label: "Temples & Heritage", href: "/explore#spiritual" },
@@ -34,7 +35,7 @@ const POLICY_LINKS = [
   "Contact Us",
 ];
 
-const HEADING = "text-xs uppercase tracking-[0.2em] text-gold";
+const HEADING = "text-xs uppercase tracking-normal text-gold";
 const LINK = "hover:text-cta-foreground";
 
 export default function Footer() {
@@ -52,7 +53,7 @@ export default function Footer() {
         </div>
         <a
           href="/rooms#booking"
-          className="shrink-0 rounded-full bg-cta-foreground px-10 py-4 text-xs uppercase tracking-[0.15em] text-footer transition-colors hover:bg-gold hover:text-cta-foreground"
+          className="shrink-0 rounded-full bg-cta-foreground px-10 py-4 text-xs uppercase tracking-normal text-footer transition-colors hover:bg-gold hover:text-cta-foreground"
         >
           Reserve a Room
         </a>
@@ -72,7 +73,7 @@ export default function Footer() {
         <div>
           <Logo height={44} />
           <p className="mt-5 max-w-[16rem] text-cta-foreground/70">
-            A 70-room resort among the vineyards of Nashik, dedicated to the
+            A resort among the vineyards of Nashik, dedicated to the
             art of living well.
           </p>
         </div>
@@ -115,7 +116,7 @@ export default function Footer() {
 
         <div>
           <p className={HEADING}>Connect</p>
-          <div className="mt-4 flex items-center gap-4 text-cta-foreground/70">
+          <div className="mt-4 flex items-center gap-5 text-cta-foreground/70">
             {SOCIALS.map((platform) => (
               <a
                 key={platform}
@@ -123,7 +124,7 @@ export default function Footer() {
                 aria-label={platform}
                 className="hover:text-gold"
               >
-                <SocialIcon platform={platform} size={18} />
+                <SocialIcon platform={platform} size={28} />
               </a>
             ))}
           </div>

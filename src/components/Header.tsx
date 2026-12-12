@@ -8,6 +8,7 @@ import Logo from "./Logo";
 
 const NAV_LINKS = [
   { label: "Rooms & Suites", href: "/rooms" },
+  { label: "Weddings", href: "/weddings" },
   { label: "Dining", href: "/#dining" },
   { label: "Wellness", href: "/#wellness" },
   { label: "Experiences", href: "/#experiences" },
@@ -86,7 +87,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
             <a
               href="/rooms#booking"
               onClick={closeMenu}
-              className={`rounded-full border px-4 py-2.5 text-xs uppercase tracking-[0.15em] transition-colors sm:px-6 ${
+              className={`rounded-full border px-4 py-2.5 text-xs uppercase tracking-normal transition-colors sm:px-6 ${
                 open
                   ? "border-cta-foreground bg-cta-foreground text-footer hover:border-gold hover:bg-gold hover:text-cta-foreground"
                   : "border-cta bg-cta text-cta-foreground hover:border-accent hover:bg-accent"
@@ -136,7 +137,7 @@ export default function Header({ overlay = false }: { overlay?: boolean }) {
                     <a
                       href={link.href}
                       onClick={closeMenu}
-                      className="block font-serif text-[clamp(1.75rem,min(8vh,10.5vw),4.5rem)] leading-[1.15] transition-colors hover:text-gold"
+                      className="block font-serif text-[clamp(1.75rem,min(7vh,10.5vw),4.5rem)] leading-[1.15] transition-colors hover:text-gold"
                     >
                       {link.label}
                     </a>

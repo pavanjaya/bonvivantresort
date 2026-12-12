@@ -119,10 +119,10 @@ export default function SeasonalExperiences() {
             <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-black/70 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-6 text-white">
               <div>
-                <p className="text-[11px] uppercase tracking-[0.2em] text-white/75">
+                <p className="text-[11px] uppercase tracking-normal text-white/75">
                   {item.eyebrow}
                 </p>
-                <h3 className="mt-2 font-serif text-2xl leading-snug">
+                <h3 className="mt-2 font-medium tracking-tight text-xl leading-snug">
                   {item.title}
                 </h3>
               </div>

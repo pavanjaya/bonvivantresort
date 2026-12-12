@@ -50,7 +50,7 @@ export default function BookingBar({
       className={`scroll-mt-28 flex w-full overflow-hidden rounded-3xl sm:rounded-full max-w-4xl flex-col divide-y divide-border bg-background shadow-[0_20px_60px_-15px_rgba(0,0,0,0.25)] sm:flex-row sm:divide-x sm:divide-y-0 ${className}`}
     >
       <label className="flex flex-1 flex-col gap-1 px-5 py-4 sm:pl-9">
-        <span className="text-[10px] uppercase tracking-[0.15em] text-muted">
+        <span className="text-[10px] uppercase tracking-normal text-muted">
           Check In
         </span>
         <input
@@ -63,7 +63,7 @@ export default function BookingBar({
       </label>
 
       <label className="flex flex-1 flex-col gap-1 px-5 py-4">
-        <span className="text-[10px] uppercase tracking-[0.15em] text-muted">
+        <span className="text-[10px] uppercase tracking-normal text-muted">
           Check Out
         </span>
         <input
@@ -76,7 +76,7 @@ export default function BookingBar({
       </label>
 
       <label className="flex flex-1 flex-col gap-1 px-5 py-4">
-        <span className="text-[10px] uppercase tracking-[0.15em] text-muted">
+        <span className="text-[10px] uppercase tracking-normal text-muted">
           Guests
         </span>
         <select
@@ -93,7 +93,7 @@ export default function BookingBar({
       </label>
 
       <label className="flex flex-1 flex-col gap-1 px-5 py-4">
-        <span className="text-[10px] uppercase tracking-[0.15em] text-muted">
+        <span className="text-[10px] uppercase tracking-normal text-muted">
           Room Type
         </span>
         <select
@@ -111,7 +111,7 @@ export default function BookingBar({
 
       <button
         type="submit"
-        className="m-2 shrink-0 rounded-full bg-cta px-8 py-4 text-xs uppercase tracking-[0.15em] text-cta-foreground transition-colors hover:bg-accent"
+        className="m-2 shrink-0 rounded-full bg-cta px-8 py-4 text-xs uppercase tracking-normal text-cta-foreground transition-colors hover:bg-accent"
       >
         Check Availability
       </button>
