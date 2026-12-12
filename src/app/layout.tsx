@@ -5,6 +5,7 @@ import { Analytics } from "@vercel/analytics/next";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 import { RESERVATIONS } from "@/lib/stay";
 import WhatsAppButton from "@/components/WhatsAppButton";
+import OfflineSupport from "@/components/OfflineSupport";
 
 const bodyFont = Noto_Sans({
   variable: "--font-body",
@@ -63,6 +64,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col">
         {children}
         <WhatsAppButton />
+        <OfflineSupport />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{

@@ -140,7 +140,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
         </div>
 
         <div className="flex flex-col gap-4 border-t border-cta-foreground/10 pb-24 pt-8 text-xs text-cta-foreground/50 md:flex-row md:items-center md:justify-between">
-          <span>© 2026 Bon Vivant Hospitality Pvt. Ltd.</span>
+          <span>© 2026 Bon Vivant Resort and Spa Private Limited</span>
           <span>
             Website by{" "}
             <a
