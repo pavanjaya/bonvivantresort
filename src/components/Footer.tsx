@@ -1,7 +1,6 @@
 import Emblem from "./Emblem";
 import FooterNewsletter from "./FooterNewsletter";
 import Logo from "./Logo";
-import StarBorder from "./StarBorder";
 import { ADDRESS } from "@/lib/contact";
 import { RESERVATIONS } from "@/lib/stay";
 import SocialIcon, { SocialPlatform } from "./SocialIcon";
@@ -37,8 +36,7 @@ const LINK = "inline-block py-1.5 transition-colors hover:text-cta-foreground";
 // showCta: pages that already end with their own booking prompt turn it off.
 export default function Footer({ showCta = true }: { showCta?: boolean }) {
   return (
-    <footer className="mt-auto bg-footer pt-3 text-cta-foreground">
-      <StarBorder className="text-gold/60" />
+    <footer className="mt-auto bg-footer text-cta-foreground">
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
         {showCta ? (
           <div className="flex flex-col items-center pb-20 pt-24 text-center">
