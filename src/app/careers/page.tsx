@@ -207,7 +207,7 @@ export default function CareersPage() {
           image="/images/resort/restaurant.jpg"
           alt="The restaurant at Bon Vivant"
           title="Careers at Bon Vivant"
-          line="Build your career. Create extraordinary experiences."
+          line="The art of hospitality starts with you."
         />
 
         <Statement title="Where hospitality meets opportunity">
