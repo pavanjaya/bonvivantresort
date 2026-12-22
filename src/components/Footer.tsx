@@ -143,7 +143,7 @@ export default function Footer({ showCta = true }: { showCta?: boolean }) {
           <span>
             Website by{" "}
             <a
-              href="https://gubilab.vercel.app/"
+              href="https://gubilab.com/"
               target="_blank"
               rel="noopener"
               className={`text-gold ${LINK}`}
