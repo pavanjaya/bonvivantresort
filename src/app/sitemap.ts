@@ -12,7 +12,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     "/experiences",
     "/weddings",
     "/explore",
-    "/about",
+    "/about", "/careers",
     "/contact",
   ];
   return pages.map((path) => ({ url: `${SITE_URL}${path}` }));

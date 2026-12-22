@@ -13,6 +13,7 @@ const EXPLORE = [
   { label: "Weddings & Meetings", href: "/weddings" },
   { label: "Explore Nashik", href: "/explore" },
   { label: "About", href: "/about" },
+  { label: "Careers", href: "/careers" },
   { label: "Contact", href: "/contact" },
 ];
 
